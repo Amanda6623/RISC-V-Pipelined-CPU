@@ -9,13 +9,13 @@ module execute(clk, RD1, RD2, PC, ImmExt, ForwardAE, ForwardBE, Result, ALUResul
     output [31:0] ALUResult, WriteData, PCTarget;
 
     wire [31:0] SrcA, SrcB;
-    wire Zero;
+    wire [3:0] Flags;
 
     mux3 srcamux(RD1, Result, ALUResultM, ForwardAE, SrcA);
     mux3 srcbmux1(RD2, Result, ALUResultM, ForwardBE, WriteData);
     mux2 srcbmux2(WriteData, ImmExt, ALUSrc, SrcB);
-    alu alu(SrcA, SrcB, ALUControl, ALUResult, Zero);
+    alu alu(SrcA, SrcB, ALUControl, ALUResult, Flags);
     adder pctarg(PC, ImmExt, PCTarget);
 
-    always @(*) PCSrc = (Zero & Branch) | Jump; 
+    always @(*) PCSrc = (Flags[2] & Branch) | Jump; 
 endmodule
