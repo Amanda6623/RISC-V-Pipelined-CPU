@@ -12,14 +12,16 @@ module rvpipeline(clk, reset, InstrF, ReadData, RD1, RD2, InstrD, PCF, MemWriteM
     // Decode signals
     wire FlushD, StallD, RegWriteD, MemWriteD, JumpD, BranchD, ALUSrcD;
     wire [1:0] ResultSrcD;
-    wire [2:0] ALUControlD, ExtSrcD;
+    wire [2:0] ExtSrcD;
+    wire [3:0] ALUControlD;
     wire [4:0] Rs1D, Rs2D, RdD;
     wire [31:0] PCD, ImmExtD, PCPlus4D;     
 
     // Execute Signals
     wire PCSrcE, FlushE, RegWriteE, MemWriteE, JumpE, BranchE, ALUSrcE;
     wire [1:0] ResultSrcE, ForwardAE, ForwardBE;
-    wire [2:0] ALUControlE, ExtSrcE;
+    wire [2:0] ExtSrcE;
+    wire [3:0] ALUControlE;
     wire [4:0] Rs1E, Rs2E, RdE;
     wire [31:0] RD1E, RD2E, PCE, ImmExtE, PCPlus4E, WriteDataE, PCTargetE, ALUResult;
 

@@ -38,12 +38,14 @@ module regDE(clk, reset, RegWriteD, ResultSrcD, MemWriteD, JumpD, BranchD, ALUCo
     input clk, reset;
     input RegWriteD, MemWriteD, JumpD, BranchD, ALUSrcD;
     input [1:0] ResultSrcD;
-    input [2:0] ALUControlD, ExtSrcD;
+    input [2:0] ExtSrcD;
+    input [3:0] ALUControlD;
     input [31:0] RD1, RD2, PCD, ImmExtD, PCPlus4D;
     input [4:0] Rs1D, Rs2D, RdD;
     output reg RegWriteE, MemWriteE, JumpE, BranchE, ALUSrcE;
     output reg [1:0] ResultSrcE;
-    output reg [2:0] ALUControlE, ExtSrcE;
+    output reg [3:0] ALUControlE;
+    output reg [2:0] ExtSrcE;
     output reg [31:0] RD1E, RD2E, PCE,  ImmExtE, PCPlus4E;
     output reg [4:0] Rs1E, Rs2E, RdE;
 

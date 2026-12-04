@@ -1,6 +1,6 @@
 module alu (
     input [31:0] A, B,
-    input [2:0] alucontrol,
+    input [3:0] alucontrol,
     output reg [31:0] result,
     output [3:0] flags
     );
@@ -13,15 +13,17 @@ module alu (
 
     always @(A, B, sum, alucontrol) begin
         case (alucontrol)
-        3'b000: result = sum;           // add
-        3'b001: result = sum;           // sub
-        3'b010: result = A & B;         // and
-        3'b011: result = A | B;         // or
-        3'b100: result = (A < B) ? {31'b0, 1'b1} : 32'b0;       // sltu,
-	    3'b101: result = (sum[31] ^ V) ? {31'b0, 1'b1} : 32'b0;       // slt
-        3'b110: result = A << B[4:0];    // sll
-        3'b111: result = A ^ B;         // xor
-	default: result = 32'b0;
+        4'b0000: result = sum;              // add
+        4'b0001: result = sum;              // sub
+        4'b0010: result = A & B;            // and
+        4'b0011: result = A | B;            // or
+        4'b0100: result = (A < B) ? {31'b0, 1'b1} : 32'b0;              // sltu,
+	    4'b0101: result = (sum[31] ^ V) ? {31'b0, 1'b1} : 32'b0;        // slt
+        4'b0110: result = A << B[4:0];      // sll
+        4'b0111: result = A ^ B;            // xor
+        4'b1000: result = A >> B[4:0];      // srl
+        4'b1001: result = $signed(A) >>> B[4:0];     // sra
+	    default: result = 32'b0;
         endcase
     end
 

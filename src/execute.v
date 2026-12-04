@@ -3,7 +3,7 @@ module execute(clk, RD1, RD2, PC, ImmExt, ForwardAE, ForwardBE, Result, ALUResul
     input [31:0] RD1, RD2, PC, ImmExt, Result, ALUResultM;
     input [1:0] ForwardAE, ForwardBE;
     input Jump, Branch;
-    input [2:0] ALUControl;
+    input [3:0] ALUControl;
     input ALUSrc;
     output reg PCSrc;
     output [31:0] ALUResult, WriteData, PCTarget;

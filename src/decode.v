@@ -3,7 +3,8 @@ module decode(clk, Instr, RegWriteD, ResultSrc, MemWrite, Jump, Branch, ALUContr
     input [31:0] Instr;
     output RegWriteD, MemWrite, Jump, Branch, ALUSrc;
     output [1:0] ResultSrc;
-    output [2:0] ALUControl, ExtSrc;
+    output [2:0] ExtSrc;
+    output [3:0] ALUControl;
     output [31:0] RD1, RD2, ImmExt;
     output [4:0] Rs1, Rs2, RdD;
 
