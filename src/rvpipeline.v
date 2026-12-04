@@ -20,7 +20,7 @@ module rvpipeline(clk, reset, InstrF, ReadData, RD1, RD2, InstrD, PCF, MemWriteM
     // Execute Signals
     wire PCSrcE, FlushE, RegWriteE, MemWriteE, JumpE, BranchE, ALUSrcE;
     wire [1:0] ResultSrcE, ForwardAE, ForwardBE;
-    wire [2:0] ExtSrcE;
+    wire [2:0] ExtSrcE, funct3E;
     wire [3:0] ALUControlE;
     wire [4:0] Rs1E, Rs2E, RdE;
     wire [31:0] RD1E, RD2E, PCE, ImmExtE, PCPlus4E, WriteDataE, PCTargetE, ALUResult;
@@ -44,10 +44,10 @@ module rvpipeline(clk, reset, InstrF, ReadData, RD1, RD2, InstrD, PCF, MemWriteM
     // Decode
     decode de(clk, InstrD, RegWriteD, ResultSrcD, MemWriteD, JumpD, BranchD, ALUControlD, ExtSrcD, ALUSrcD, Rs1D, Rs2D, RdD, ImmExtD, ImmSrc);
     mux2 rd1src(RD1, 32'b0, (ImmSrc == 3'b100), RD1D);
-    regDE dereg(clk, (FlushE | reset), RegWriteD, ResultSrcD, MemWriteD, JumpD, BranchD, ALUControlD, ExtSrcD, ALUSrcD, RD1D, RD2, PCD, Rs1D, Rs2D, RdD, ImmExtD, PCPlus4D, RegWriteE, ResultSrcE, MemWriteE, JumpE, BranchE, ALUControlE, ExtSrcE, ALUSrcE, RD1E, RD2E, PCE, Rs1E, Rs2E, RdE, ImmExtE, PCPlus4E);
+    regDE dereg(clk, (FlushE | reset), RegWriteD, ResultSrcD, MemWriteD, JumpD, BranchD, ALUControlD, ExtSrcD, ALUSrcD, RD1D, RD2, PCD, Rs1D, Rs2D, RdD, ImmExtD, PCPlus4D, InstrD[14:12], RegWriteE, ResultSrcE, MemWriteE, JumpE, BranchE, ALUControlE, ExtSrcE, ALUSrcE, RD1E, RD2E, PCE, Rs1E, Rs2E, RdE, ImmExtE, PCPlus4E, funct3E);
 
     // Execute
-    execute ex(clk, RD1E, RD2E, PCE, ImmExtE, ForwardAE, ForwardBE, ResultW, ForwardM, JumpE, BranchE, ALUControlE, ALUSrcE, PCSrcE, ALUResult, WriteDataE, PCTargetE);
+    execute ex(clk, RD1E, RD2E, PCE, ImmExtE, ForwardAE, ForwardBE, ResultW, ForwardM, JumpE, BranchE, ALUControlE, ALUSrcE, funct3E, PCSrcE, ALUResult, WriteDataE, PCTargetE);
     regem exreg(clk, reset, RegWriteE, ResultSrcE, MemWriteE, ExtSrcE, ALUResult, WriteDataE, RdE, PCPlus4E, PCTargetE, RegWriteM, ResultSrcM, MemWriteM, ExtSrcM, ALUResultM, WriteDataM, RdM, PCPlus4M, PCTargetM);
 
     // Memory

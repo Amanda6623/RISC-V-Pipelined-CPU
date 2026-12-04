@@ -34,23 +34,27 @@ endmodule
 
 
 // Decode-Execute Register
-module regDE(clk, reset, RegWriteD, ResultSrcD, MemWriteD, JumpD, BranchD, ALUControlD, ExtSrcD, ALUSrcD, RD1, RD2, PCD, Rs1D, Rs2D, RdD, ImmExtD, PCPlus4D, RegWriteE, ResultSrcE, MemWriteE, JumpE, BranchE, ALUControlE, ExtSrcE, ALUSrcE, RD1E, RD2E, PCE, Rs1E, Rs2E, RdE, ImmExtE, PCPlus4E);
+module regDE(clk, reset, RegWriteD, ResultSrcD, MemWriteD, JumpD, BranchD, ALUControlD, ExtSrcD, 
+            ALUSrcD, RD1, RD2, PCD, Rs1D, Rs2D, RdD, ImmExtD, PCPlus4D, funct3D, RegWriteE, ResultSrcE, 
+            MemWriteE, JumpE, BranchE, ALUControlE, ExtSrcE, ALUSrcE, RD1E, RD2E, PCE, Rs1E, 
+            Rs2E, RdE, ImmExtE, PCPlus4E, funct3E);
+            
     input clk, reset;
     input RegWriteD, MemWriteD, JumpD, BranchD, ALUSrcD;
     input [1:0] ResultSrcD;
-    input [2:0] ExtSrcD;
+    input [2:0] ExtSrcD, funct3D;
     input [3:0] ALUControlD;
     input [31:0] RD1, RD2, PCD, ImmExtD, PCPlus4D;
     input [4:0] Rs1D, Rs2D, RdD;
     output reg RegWriteE, MemWriteE, JumpE, BranchE, ALUSrcE;
     output reg [1:0] ResultSrcE;
     output reg [3:0] ALUControlE;
-    output reg [2:0] ExtSrcE;
+    output reg [2:0] ExtSrcE, funct3E;
     output reg [31:0] RD1E, RD2E, PCE,  ImmExtE, PCPlus4E;
     output reg [4:0] Rs1E, Rs2E, RdE;
 
     always @(posedge clk) begin
-        if (reset)  {RegWriteE, ResultSrcE, MemWriteE, JumpE, BranchE, ALUControlE, ExtSrcE, ALUSrcE, RD1E, RD2E, PCE, Rs1E, Rs2E, RdE, ImmExtE, PCPlus4E} <= 0;
+        if (reset)  {RegWriteE, ResultSrcE, MemWriteE, JumpE, BranchE, ALUControlE, ExtSrcE, ALUSrcE, RD1E, RD2E, PCE, Rs1E, Rs2E, RdE, ImmExtE, PCPlus4E, funct3E} <= 0;
         else begin
             RegWriteE <= RegWriteD;
             ResultSrcE <= ResultSrcD;
@@ -68,12 +72,15 @@ module regDE(clk, reset, RegWriteD, ResultSrcD, MemWriteD, JumpD, BranchD, ALUCo
             RdE <= RdD;
             ImmExtE <= ImmExtD;
             PCPlus4E <= PCPlus4D;
+            funct3E <= funct3D;
         end
     end
 endmodule
 
 
-module regem(clk, reset, RegWriteE, ResultSrcE, MemWriteE, ExtSrcE, ALUResult, WriteDataE, RdE, PCPlus4E, PCTargetE, RegWriteM, ResultSrcM, MemWriteM, ExtSrcM, ALUResultM, WriteDataM, RdM, PCPlus4M, PCTargetM);
+module regem(clk, reset, RegWriteE, ResultSrcE, MemWriteE, ExtSrcE, ALUResult, WriteDataE, RdE, PCPlus4E, PCTargetE, 
+            RegWriteM, ResultSrcM, MemWriteM, ExtSrcM, ALUResultM, WriteDataM, RdM, PCPlus4M, PCTargetM);
+
     input clk, reset;
     input RegWriteE, MemWriteE;
     input [1:0] ResultSrcE;
@@ -106,7 +113,9 @@ endmodule
 
 
 
-module regmw(clk, RegWriteM, ResultSrcM, ALUResultM, ReadData, RdM, PCPlus4M, PCTargetM, RegWriteW, ResultSrcW, ALUResultW, ReadDataW, RdW, PCPlus4W, PCTargetW);
+module regmw(clk, RegWriteM, ResultSrcM, ALUResultM, ReadData, RdM, PCPlus4M, PCTargetM, RegWriteW, ResultSrcW, 
+            ALUResultW, ReadDataW, RdW, PCPlus4W, PCTargetW);
+
     input clk, RegWriteM;
     input [1:0] ResultSrcM;
     input [4:0] RdM;
