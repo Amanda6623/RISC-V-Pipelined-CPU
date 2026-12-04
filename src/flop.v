@@ -73,22 +73,22 @@ module regDE(clk, reset, RegWriteD, ResultSrcD, MemWriteD, JumpD, BranchD, ALUCo
 endmodule
 
 
-module regem(clk, reset, RegWriteE, ResultSrcE, MemWriteE, ExtSrcE, ALUResult, WriteDataE, RdE, PCPlus4E, RegWriteM, ResultSrcM, MemWriteM, ExtSrcM, ALUResultM, WriteDataM, RdM, PCPlus4M);
+module regem(clk, reset, RegWriteE, ResultSrcE, MemWriteE, ExtSrcE, ALUResult, WriteDataE, RdE, PCPlus4E, PCTargetE, RegWriteM, ResultSrcM, MemWriteM, ExtSrcM, ALUResultM, WriteDataM, RdM, PCPlus4M, PCTargetM);
     input clk, reset;
     input RegWriteE, MemWriteE;
     input [1:0] ResultSrcE;
     input [2:0] ExtSrcE;
     input [4:0] RdE;
-    input [31:0] ALUResult, WriteDataE, PCPlus4E;
+    input [31:0] ALUResult, WriteDataE, PCPlus4E, PCTargetE;
     output reg RegWriteM, MemWriteM;
     output reg [1:0] ResultSrcM;
     output reg [2:0] ExtSrcM;
     output reg [4:0] RdM;
-    output reg [31:0] ALUResultM, WriteDataM, PCPlus4M;
+    output reg [31:0] ALUResultM, WriteDataM, PCPlus4M, PCTargetM;
 
 
     always @(posedge clk) begin
-        if (reset) {RegWriteM, ResultSrcM, MemWriteM, ExtSrcM, ALUResultM, WriteDataM, RdM, PCPlus4M} <= 0;
+        if (reset) {RegWriteM, ResultSrcM, MemWriteM, ExtSrcM, ALUResultM, WriteDataM, RdM, PCPlus4M, PCTargetM} <= 0;
 	else begin
 	    RegWriteM <= RegWriteE;
 	    ResultSrcM <= ResultSrcE;
@@ -98,6 +98,7 @@ module regem(clk, reset, RegWriteE, ResultSrcE, MemWriteE, ExtSrcE, ALUResult, W
 	    WriteDataM <= WriteDataE;
 	    RdM <= RdE;
 	    PCPlus4M <= PCPlus4E;
+        PCTargetM <= PCTargetE;
     	end 
     end
         
@@ -105,15 +106,15 @@ endmodule
 
 
 
-module regmw(clk, RegWriteM, ResultSrcM, ALUResultM, ReadData, RdM, PCPlus4M, RegWriteW, ResultSrcW, ALUResultW, ReadDataW, RdW, PCPlus4W);
+module regmw(clk, RegWriteM, ResultSrcM, ALUResultM, ReadData, RdM, PCPlus4M, PCTargetM, RegWriteW, ResultSrcW, ALUResultW, ReadDataW, RdW, PCPlus4W, PCTargetW);
     input clk, RegWriteM;
     input [1:0] ResultSrcM;
     input [4:0] RdM;
-    input [31:0] ALUResultM, ReadData, PCPlus4M;
+    input [31:0] ALUResultM, ReadData, PCPlus4M, PCTargetM;
     output reg RegWriteW;
     output reg [1:0] ResultSrcW;
     output reg [4:0] RdW;
-    output reg [31:0] ALUResultW, ReadDataW, PCPlus4W;
+    output reg [31:0] ALUResultW, ReadDataW, PCPlus4W, PCTargetW;
 
     always @(posedge clk) begin
         RegWriteW <= RegWriteM;
@@ -122,6 +123,7 @@ module regmw(clk, RegWriteM, ResultSrcM, ALUResultM, ReadData, RdM, PCPlus4M, Re
         ReadDataW <= ReadData;
         RdW <= RdM;
         PCPlus4W <= PCPlus4M; 
+        PCTargetW <= PCTargetM;
     end
         
 endmodule
